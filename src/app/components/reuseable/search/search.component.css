@@ -1,0 +1,20 @@
+/* Placeholder text color */
+::ng-deep input.mat-mdc-input-element::placeholder {
+  color: #666 !important;
+  opacity: 1 !important;
+}
+
+/* Text user types */
+::ng-deep input.mat-mdc-input-element {
+  color: #111 !important;
+}
+
+/* Make input background white */
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: #ffffff !important;
+}
+
+/* mat-label color */
+::ng-deep .mat-mdc-floating-label {
+  color: #666 !important;
+}

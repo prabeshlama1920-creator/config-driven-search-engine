@@ -1,0 +1,48 @@
+<div class="filter-bar-container">
+
+  <!-- Left: Search -->
+  <div class="filter-item search">
+    <app-search
+      [placeholder]="'Search...'"
+      (change)="update('search', $event)">
+    </app-search>
+  </div>
+
+  <!-- Right: Filters -->
+  <div class="filter-group">
+
+    <ng-container *ngFor="let f of filters">
+
+      <app-dropdown
+        *ngIf="f.type === 'dropdown'"
+        [label]="f.label"
+        [options]="f.options"
+        (change)="update(f.key, $event)">
+      </app-dropdown>
+
+      <app-range
+        *ngIf="f.type === 'range'"
+        [label]="f.label"
+        (change)="update(f.key, $event)">
+      </app-range>
+
+      <app-sort
+        *ngIf="f.type === 'sort'"
+        [options]="f.options"
+        (change)="update(f.key, $event)">
+      </app-sort>
+
+      <app-date-range
+        *ngIf="f.type === 'date'"
+        (change)="update(f.key, $event)">
+      </app-date-range>
+
+    </ng-container>
+
+    <!-- Clear all filters button -->
+   
+
+  </div>
+
+</div>
+

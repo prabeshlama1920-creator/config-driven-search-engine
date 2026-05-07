@@ -1,0 +1,11 @@
+<mat-form-field>
+    <mat-label>{{label}}</mat-label>
+    <mat-select [(ngModel)]="value" (selectionChange)="emit()">
+
+        <mat-option *ngFor="let o of options" [value] = "o.value">
+            {{o.label}}
+        </mat-option>
+
+
+    </mat-select>
+</mat-form-field>

@@ -1,0 +1,206 @@
+/* ===== Main wrapper ===== */
+.filter-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #232f3e;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: 3px solid #e77600;
+}
+
+/* ===== Search — takes more space ===== */
+.filter-item.search {
+  flex: 1;
+  min-width: 220px;
+  max-width: 220px;
+}
+
+/* ===== Filter group ===== */
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 2;
+}
+
+/* ============================================
+   SEARCH INPUT OVERRIDES
+   ============================================ */
+.filter-item.search ::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+.filter-item.search ::ng-deep .mat-mdc-text-field-wrapper {
+  background: #fff !important;
+  border-radius: 4px !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+}
+
+/* Hide outline on search — clean look */
+.filter-item.search ::ng-deep .mdc-notched-outline {
+  display: none !important;
+}
+
+.filter-item.search ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* Search typed text */
+.filter-item.search ::ng-deep input.mat-mdc-input-element {
+  font-size: 14px !important;
+  color: #111111 !important;
+}
+
+/* Search placeholder */
+.filter-item.search ::ng-deep input.mat-mdc-input-element::placeholder {
+  color: #888888 !important;
+  opacity: 1 !important;
+}
+
+/* Search label */
+.filter-item.search ::ng-deep .mat-mdc-floating-label,
+.filter-item.search ::ng-deep .mdc-floating-label {
+  color: #555555 !important;
+}
+
+/* Search focus ring */
+.filter-item.search ::ng-deep .mat-mdc-text-field-wrapper:focus-within {
+  outline: 2px solid #e77600 !important;
+  outline-offset: 1px;
+}
+
+/* ============================================
+   FILTER GROUP — DROPDOWN, RANGE, SORT, DATE
+   ============================================ */
+.filter-group ::ng-deep .mat-mdc-form-field {
+  width: 100%;
+  min-width: 120px;
+}
+
+/* Keep outline visible — needed for label to show */
+.filter-group ::ng-deep .mdc-notched-outline__leading,
+.filter-group ::ng-deep .mdc-notched-outline__notch,
+.filter-group ::ng-deep .mdc-notched-outline__trailing {
+  border-color: #6b8099 !important;
+  background: transparent !important;
+}
+
+/* Input wrapper */
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper {
+  background: #3b4a5a !important;
+  border-radius: 4px !important;
+  height: 42px !important;
+  padding: 0 10px !important;
+  transition: border-color 0.2s;
+}
+
+/* Hover state */
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:hover
+.mdc-notched-outline__leading,
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:hover
+.mdc-notched-outline__notch,
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:hover
+.mdc-notched-outline__trailing {
+  border-color: #e77600 !important;
+}
+
+/* Focus state */
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:focus-within
+.mdc-notched-outline__leading,
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:focus-within
+.mdc-notched-outline__notch,
+.filter-group ::ng-deep .mat-mdc-text-field-wrapper:focus-within
+.mdc-notched-outline__trailing {
+  border-color: #e77600 !important;
+  border-width: 2px !important;
+}
+
+/* ===== Label — THIS IS THE KEY FIX ===== */
+.filter-group ::ng-deep .mat-mdc-floating-label,
+.filter-group ::ng-deep .mdc-floating-label,
+.filter-group ::ng-deep label.mdc-floating-label {
+  color: #ffffff !important;  /* white label on dark background */
+  font-size: 13px !important;
+}
+
+/* Label when floating up */
+.filter-group ::ng-deep .mdc-floating-label--float-above {
+  color: #e77600 !important;  /* orange when active */
+  font-size: 11px !important;
+}
+
+/* Selected value / typed text */
+.filter-group ::ng-deep .mat-mdc-select-value-text,
+.filter-group ::ng-deep input.mat-mdc-input-element {
+  color: #ffffff !important;
+  font-size: 13px !important;
+}
+
+/* Placeholder inside input */
+.filter-group ::ng-deep input.mat-mdc-input-element::placeholder {
+  color: #aaaaaa !important;
+  opacity: 1 !important;
+}
+
+/* Dropdown arrow */
+.filter-group ::ng-deep .mat-mdc-select-arrow {
+  color: #e77600 !important;
+}
+
+/* Remove bottom hint space */
+.filter-group ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* ===== Range — side by side ===== */
+.filter-group ::ng-deep .range-container {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.filter-group ::ng-deep .range-field {
+  width: 110px !important;
+  min-width: 110px !important;
+}
+
+/* ===== Date range — side by side ===== */
+.filter-group ::ng-deep .date-range {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.filter-group ::ng-deep .date-field {
+  width: 130px !important;
+  min-width: 130px !important;
+}
+
+/* Datepicker icon */
+.filter-group ::ng-deep .mat-mdc-icon-button svg,
+.filter-group ::ng-deep .mat-datepicker-toggle svg {
+  fill: #e77600 !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .filter-bar-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-item.search {
+    max-width: 100%;
+  }
+
+  .filter-group {
+    justify-content: flex-start;
+  }
+
+ 
+}

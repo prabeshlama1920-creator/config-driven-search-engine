@@ -1,0 +1,32 @@
+<!-- <div class="date-range">
+
+  <div class="field">
+  
+    <mat-form-field appearance="outline">
+      <input matInput [matDatepicker]="startPicker" [(ngModel)]="start">
+      <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+      <mat-datepicker #startPicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div class="field">
+    <mat-form-field appearance="outline">
+      <input matInput [matDatepicker]="endPicker" [(ngModel)]="end">
+      <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+</div> -->
+
+
+<div class="date-range">
+  <mat-form-field appearance="outline" class="date-range-field">
+    <mat-date-range-input [rangePicker]="picker" [formGroup]="range">
+      <input matStartDate formControlName="start" placeholder="Start">
+      <input matEndDate formControlName="end" placeholder="End">
+    </mat-date-range-input>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+</div>
